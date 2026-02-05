@@ -19,7 +19,7 @@ public class DriveBaseIOSim implements DriveBaseIO {
     double SpeedR;
 
     public DriveBaseIOSim() {
-        LinearSystem<N2, N2, N2> plant = LinearSystemId.createDrivetrainVelocitySystem(driveGear, 20,
+        LinearSystem<N2, N2, N2> plant = LinearSystemId.createDrivetrainVelocitySystem(DCMotor.getFalcon500(2), 20,
                 Units.inchesToMeters(3), Units.inchesToMeters(7.5625), 1.72, 3.87);
         Matrix<N7, N1> stdevs = VecBuilder.fill(0.001, 0.001, 0.001, 0.1, 0.1, 0.005, 0.005);
         tanksim = new DifferentialDrivetrainSim(plant, driveGear, 3.87, Units.inchesToMeters(3),
